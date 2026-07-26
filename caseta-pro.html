@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CasetaPro — Control de acceso para fraccionamientos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0817;
+    --bg-soft:#0d0a1e;
+    --card:#141029;
+    --card-border:rgba(139,92,246,.18);
+    --violet:#8b5cf6;
+    --violet-deep:#6d28d9;
+    --magenta:#d946ef;
+    --cyan:#22d3ee;
+    --text:#f3f0ff;
+    --text-dim:#a79fc9;
+    --text-dimmer:#6b6390;
+    --radius:16px;
+    --font-display:'Space Grotesk',sans-serif;
+    --font-body:'Inter',sans-serif;
+    --font-mono:'JetBrains Mono',monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  img,svg{display:block;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+  h1,h2,h3,h4{font-family:var(--font-display);letter-spacing:-0.02em;}
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--cyan);
+    display:inline-flex;align-items:center;gap:8px;
+  }
+  .eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);}
+  ::selection{background:var(--violet);color:#fff;}
+  :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;}
+
+  /* background glow, echoing the reference art direction */
+  .glow-field{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;}
+  .glow-field::before{
+    content:'';position:absolute;top:-20%;right:-25%;width:1100px;height:1100px;
+    background:radial-gradient(circle at 60% 40%, rgba(217,70,239,.30), transparent 60%);
+    filter:blur(10px);
+  }
+  .glow-field::after{
+    content:'';position:absolute;bottom:-30%;right:-10%;width:900px;height:900px;
+    background:radial-gradient(circle at 50% 50%, rgba(34,211,238,.22), transparent 65%);
+    filter:blur(10px);
+  }
+  .grid-veil{position:fixed;inset:0;z-index:-1;opacity:.35;pointer-events:none;
+    background-image:linear-gradient(rgba(139,92,246,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(139,92,246,.06) 1px, transparent 1px);
+    background-size:42px 42px;
+    -webkit-mask-image:radial-gradient(ellipse 80% 60% at 60% 0%, #000 40%, transparent 80%);
+            mask-image:radial-gradient(ellipse 80% 60% at 60% 0%, #000 40%, transparent 80%);
+  }
+
+  /* NAV */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(10,8,23,.72);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(139,92,246,.14);
+  }
+  nav{display:flex;align-items:center;justify-content:space-between;height:72px;}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700;font-size:18px;}
+  .brand-mark{
+    width:34px;height:34px;border-radius:9px;
+    background:linear-gradient(135deg,var(--violet),var(--magenta));
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 0 22px rgba(139,92,246,.55);
+  }
+  .brand-mark svg{width:19px;height:19px;}
+  .nav-links{display:flex;gap:32px;font-size:14px;color:var(--text-dim);}
+  .nav-links a:hover{color:var(--text);}
+  .nav-cta{
+    display:flex;align-items:center;gap:14px;
+  }
+  .btn{
+    font-family:var(--font-body);font-weight:600;font-size:14px;
+    padding:11px 22px;border-radius:10px;border:1px solid transparent;
+    cursor:pointer;transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+    display:inline-flex;align-items:center;gap:8px;white-space:nowrap;
+  }
+  .btn-primary{background:linear-gradient(135deg,var(--violet),var(--magenta));color:#fff;box-shadow:0 8px 24px rgba(139,92,246,.35);}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 10px 28px rgba(139,92,246,.5);}
+  .btn-ghost{background:transparent;border-color:rgba(255,255,255,.14);color:var(--text);}
+  .btn-ghost:hover{border-color:var(--violet);background:rgba(139,92,246,.08);}
+  .btn-block{width:100%;justify-content:center;}
+  .menu-toggle{display:none;background:none;border:none;color:var(--text);font-size:22px;cursor:pointer;}
+
+  /* HERO */
+  .hero{padding:96px 0 80px;position:relative;}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;}
+  .hero h1{font-size:52px;font-weight:700;line-height:1.08;margin:18px 0 20px;}
+  .hero h1 .accent{background:linear-gradient(135deg,var(--violet),var(--magenta) 60%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .hero p.lead{font-size:17px;color:var(--text-dim);max-width:480px;margin-bottom:34px;}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:36px;}
+  .hero-meta{display:flex;gap:28px;flex-wrap:wrap;font-family:var(--font-mono);font-size:12px;color:var(--text-dimmer);}
+  .hero-meta strong{color:var(--text-dim);font-weight:500;}
+
+  /* signature widget: live OCR scan card */
+  .scan-card{
+    background:linear-gradient(180deg,var(--card),#0f0c22);
+    border:1px solid var(--card-border);
+    border-radius:20px;
+    padding:18px;
+    box-shadow:0 30px 60px rgba(0,0,0,.45), 0 0 0 1px rgba(139,92,246,.06);
+  }
+  .scan-card-top{display:flex;align-items:center;justify-content:space-between;padding:2px 6px 14px;}
+  .scan-dots{display:flex;gap:6px;}
+  .scan-dots span{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.15);}
+  .scan-title{font-family:var(--font-mono);font-size:11px;color:var(--text-dimmer);letter-spacing:.08em;}
+  .cam-window{
+    position:relative;border-radius:12px;overflow:hidden;height:230px;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(139,92,246,.25), transparent 55%),
+      radial-gradient(circle at 80% 80%, rgba(34,211,238,.18), transparent 55%),
+      #0a0818;
+    border:1px solid rgba(139,92,246,.15);
+  }
+  .cam-window::before{
+    content:'';position:absolute;inset:0;
+    background-image:linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size:24px 24px;
+  }
+  .scanline{
+    position:absolute;left:0;right:0;height:2px;
+    background:linear-gradient(90deg, transparent, var(--cyan), transparent);
+    box-shadow:0 0 18px 2px var(--cyan);
+    animation:sweep 2.6s ease-in-out infinite;
+  }
+  @keyframes sweep{0%{top:8%;opacity:0;}10%{opacity:1;}50%{top:88%;opacity:1;}60%{opacity:0;}100%{top:88%;opacity:0;}}
+  .plate-box{
+    position:absolute;bottom:24px;left:50%;transform:translateX(-50%);
+    background:rgba(8,6,20,.82);border:1px solid var(--cyan);border-radius:8px;
+    padding:9px 16px;font-family:var(--font-mono);font-size:19px;letter-spacing:.12em;font-weight:700;
+    box-shadow:0 0 22px rgba(34,211,238,.35);
+  }
+  .cam-tag{position:absolute;top:12px;left:12px;font-family:var(--font-mono);font-size:10px;color:#4ade80;display:flex;align-items:center;gap:6px;}
+  .cam-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:#4ade80;box-shadow:0 0 6px #4ade80;animation:pulse 1.4s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+  .scan-result{
+    margin-top:14px;padding:12px 14px;border-radius:10px;
+    background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.28);
+    display:flex;align-items:center;gap:10px;font-size:13px;color:#bbf7d0;
+  }
+  .scan-result b{color:#fff;}
+  .scan-foot{display:flex;justify-content:space-between;margin-top:12px;font-family:var(--font-mono);font-size:11px;color:var(--text-dimmer);}
+
+  section{padding:96px 0;position:relative;}
+  .section-head{max-width:640px;margin:0 auto 56px;text-align:center;}
+  .section-head h2{font-size:36px;margin:14px 0 14px;}
+  .section-head p{color:var(--text-dim);font-size:16px;}
+  .section-head.left{margin:0 0 48px;text-align:left;}
+
+  /* STEPS */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:step;}
+  .step{
+    background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);
+    padding:26px 22px;position:relative;
+  }
+  .step-num{font-family:var(--font-mono);font-size:13px;color:var(--violet);margin-bottom:16px;}
+  .step h3{font-size:17px;margin-bottom:8px;}
+  .step p{font-size:14px;color:var(--text-dim);}
+  .step-arrow{position:absolute;top:32px;right:-20px;color:var(--text-dimmer);font-size:18px;}
+  .step:last-child .step-arrow{display:none;}
+
+  /* FEATURES */
+  .features{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  .feature{
+    background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);
+    padding:24px;transition:border-color .2s ease, transform .2s ease;
+  }
+  .feature:hover{border-color:rgba(139,92,246,.5);transform:translateY(-3px);}
+  .f-icon{
+    width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg, rgba(139,92,246,.22), rgba(217,70,239,.14));
+    margin-bottom:16px;
+  }
+  .f-icon svg{width:22px;height:22px;stroke:var(--violet);}
+  .feature h3{font-size:15px;margin-bottom:6px;}
+  .feature p{font-size:13.5px;color:var(--text-dim);}
+
+  /* MOCKUP / SKETCH */
+  .app-mock{
+    background:linear-gradient(180deg,#161129,#0e0b20);
+    border:1px solid var(--card-border);border-radius:18px;overflow:hidden;
+    box-shadow:0 40px 80px rgba(0,0,0,.5);
+  }
+  .app-mock-bar{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:12px 18px;border-bottom:1px solid rgba(139,92,246,.14);background:rgba(255,255,255,.02);
+  }
+  .app-mock-bar .dots{display:flex;gap:6px;}
+  .app-mock-bar .dots span{width:9px;height:9px;border-radius:50%;}
+  .dots span:nth-child(1){background:#f87171;}
+  .dots span:nth-child(2){background:#facc15;}
+  .dots span:nth-child(3){background:#4ade80;}
+  .app-mock-bar .path{font-family:var(--font-mono);font-size:11px;color:var(--text-dimmer);}
+  .app-mock-body{display:grid;grid-template-columns:200px 1fr;min-height:360px;}
+  .app-sidebar{border-right:1px solid rgba(139,92,246,.12);padding:18px 12px;}
+  .app-sidebar .u{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px;font-size:13px;color:var(--text-dim);margin-bottom:4px;}
+  .app-sidebar .u.active{background:rgba(139,92,246,.16);color:#fff;}
+  .app-sidebar .u span.dot{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.5;}
+  .app-main{padding:22px;}
+  .app-main-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
+  .app-main-row h4{font-size:14px;color:var(--text-dim);font-weight:500;}
+  .conf-pill{font-family:var(--font-mono);font-size:11px;background:rgba(74,222,128,.12);color:#4ade80;border:1px solid rgba(74,222,128,.3);padding:4px 10px;border-radius:20px;}
+  .mock-table{width:100%;border-collapse:collapse;font-size:13px;}
+  .mock-table th{text-align:left;color:var(--text-dimmer);font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:8px 10px;border-bottom:1px solid rgba(139,92,246,.12);}
+  .mock-table td{padding:10px;border-bottom:1px solid rgba(255,255,255,.04);color:var(--text-dim);}
+  .mock-table td.plate{font-family:var(--font-mono);color:#fff;}
+  .tag{font-size:11px;padding:3px 9px;border-radius:20px;font-family:var(--font-mono);}
+  .tag.ok{background:rgba(74,222,128,.12);color:#4ade80;}
+  .tag.freq{background:rgba(139,92,246,.16);color:#c4b5fd;}
+  .tag.block{background:rgba(248,113,113,.14);color:#fca5a5;}
+
+  /* PRICING */
+  .pricing{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;align-items:stretch;}
+  .plan{
+    background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);
+    padding:28px 24px;display:flex;flex-direction:column;position:relative;
+  }
+  .plan.featured{border-color:var(--violet);background:linear-gradient(180deg, rgba(139,92,246,.09), var(--card) 40%);box-shadow:0 20px 50px rgba(139,92,246,.18);}
+  .plan-badge{position:absolute;top:-13px;left:24px;background:linear-gradient(135deg,var(--violet),var(--magenta));font-size:11px;font-weight:600;padding:4px 12px;border-radius:20px;font-family:var(--font-mono);}
+  .plan h3{font-size:15px;color:var(--text-dim);font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:14px;}
+  .plan .price{font-family:var(--font-mono);font-size:36px;font-weight:700;margin-bottom:2px;}
+  .plan .price span{font-size:14px;color:var(--text-dimmer);font-weight:400;}
+  .plan .price small{font-size:14px;color:var(--text-dimmer);font-weight:400;}
+  .plan .desc{font-size:13px;color:var(--text-dim);margin-bottom:20px;min-height:34px;}
+  .plan ul{margin-bottom:24px;flex:1;}
+  .plan li{
+    font-size:13.5px;color:var(--text-dim);padding:8px 0;border-top:1px solid rgba(255,255,255,.05);
+    display:flex;gap:10px;align-items:flex-start;
+  }
+  .plan li:first-child{border-top:none;}
+  .plan li svg{width:15px;height:15px;flex-shrink:0;margin-top:2px;stroke:var(--cyan);}
+
+  /* TESTIMONIALS */
+  .testimonials{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .testi{
+    background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);padding:26px;
+  }
+  .testi .stars{color:#facc15;font-size:13px;letter-spacing:2px;margin-bottom:14px;}
+  .testi p{font-size:14.5px;color:var(--text-dim);margin-bottom:20px;}
+  .testi-who{display:flex;align-items:center;gap:12px;}
+  .avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--cyan));display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;font-size:14px;}
+  .testi-who .name{font-size:13.5px;font-weight:600;}
+  .testi-who .role{font-size:12px;color:var(--text-dimmer);}
+
+  /* FEEDBACK FORM */
+  .feedback-card{
+    background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);
+    padding:32px;max-width:640px;margin:48px auto 0;
+  }
+  .feedback-card h3{font-size:18px;margin-bottom:6px;}
+  .feedback-card > p{font-size:13.5px;color:var(--text-dim);margin-bottom:22px;}
+  .star-picker{display:flex;gap:6px;margin-bottom:18px;}
+  .star-picker input{display:none;}
+  .star-picker label{font-size:26px;color:#3a3455;cursor:pointer;transition:color .15s ease;}
+  .star-picker input:checked ~ label,
+  .star-picker label:hover,
+  .star-picker label:hover ~ label{color:#facc15;}
+  .star-picker{flex-direction:row-reverse;justify-content:flex-end;}
+  .feedback-status{
+    margin-top:14px;font-size:13.5px;padding:10px 14px;border-radius:10px;display:none;
+  }
+  .feedback-status.ok{display:block;background:rgba(74,222,128,.1);color:#bbf7d0;border:1px solid rgba(74,222,128,.28);}
+  .feedback-status.err{display:block;background:rgba(248,113,113,.1);color:#fca5a5;border:1px solid rgba(248,113,113,.28);}
+
+  /* FAQ */
+  .faq{max-width:760px;margin:0 auto;}
+  details{
+    background:var(--card);border:1px solid var(--card-border);border-radius:12px;
+    padding:18px 20px;margin-bottom:12px;
+  }
+  summary{cursor:pointer;font-weight:600;font-size:15px;list-style:none;display:flex;justify-content:space-between;align-items:center;}
+  summary::-webkit-details-marker{display:none;}
+  summary::after{content:'+';font-size:20px;color:var(--violet);transition:transform .2s ease;}
+  details[open] summary::after{transform:rotate(45deg);}
+  details p{margin-top:12px;font-size:14px;color:var(--text-dim);}
+
+  /* CONTACT */
+  .contact-panel{
+    background:linear-gradient(135deg, rgba(139,92,246,.14), rgba(34,211,238,.08));
+    border:1px solid var(--card-border);border-radius:22px;padding:52px;
+    display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;
+  }
+  .contact-panel h2{font-size:30px;margin-bottom:12px;}
+  .contact-panel p{color:var(--text-dim);margin-bottom:22px;font-size:15px;}
+  .contact-info{display:flex;flex-direction:column;gap:10px;font-family:var(--font-mono);font-size:13px;color:var(--text-dim);}
+  form.contact-form{display:flex;flex-direction:column;gap:12px;}
+  .contact-form input, .contact-form select, .contact-form textarea{
+    width:100%;background:rgba(10,8,23,.6);border:1px solid rgba(139,92,246,.25);border-radius:10px;
+    padding:12px 14px;color:var(--text);font-family:var(--font-body);font-size:14px;
+  }
+  .contact-form textarea{resize:vertical;min-height:80px;}
+  .contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{border-color:var(--violet);}
+  .contact-form label{font-size:12px;color:var(--text-dimmer);margin-bottom:-6px;}
+
+  footer{border-top:1px solid rgba(139,92,246,.14);padding:40px 0;}
+  .foot-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+  .foot-row .brand{font-size:15px;}
+  .foot-links{display:flex;gap:22px;font-size:13px;color:var(--text-dimmer);}
+  .foot-note{font-size:12px;color:var(--text-dimmer);margin-top:18px;}
+
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr;}
+    .steps{grid-template-columns:repeat(2,1fr);}
+    .features{grid-template-columns:repeat(2,1fr);}
+    .pricing{grid-template-columns:repeat(2,1fr);}
+    .testimonials{grid-template-columns:1fr;}
+    .contact-panel{grid-template-columns:1fr;padding:32px;}
+    .nav-links{display:none;}
+    .menu-toggle{display:block;}
+  }
+  @media (max-width:600px){
+    .hero h1{font-size:36px;}
+    .steps{grid-template-columns:1fr;}
+    .features{grid-template-columns:1fr;}
+    .pricing{grid-template-columns:1fr;}
+    .app-mock-body{grid-template-columns:1fr;}
+    .app-sidebar{display:none;}
+    section{padding:64px 0;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .scanline,.cam-tag::before{animation:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="glow-field"></div>
+<div class="grid-veil"></div>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <div class="brand">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 12l6-8 10 8-10 8-6-8z"/><circle cx="12" cy="12" r="2" fill="#fff" stroke="none"/></svg>
+        </span>
+        CasetaPro
+      </div>
+      <ul class="nav-links">
+        <li><a href="#como-funciona">Cómo funciona</a></li>
+        <li><a href="#funciones">Funciones</a></li>
+        <li><a href="#vista">Vista previa</a></li>
+        <li><a href="#precios">Precios</a></li>
+        <li><a href="#opiniones">Opiniones</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="#contacto" class="btn btn-ghost" style="display:none" id="loginLink">Contacto</a>
+        <a href="#precios" class="btn btn-primary">Prueba 30 días gratis</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Software de caseta · sin servidor, sin complicaciones</span>
+      <h1>La entrada de tu fraccionamiento, <span class="accent">bajo control total.</span></h1>
+      <p class="lead">CasetaPro lee placas automáticamente con tus cámaras, revisa el historial en segundos y guarda cada acceso en un Excel que ya tienes en tu computadora. Nada de servidores ni suscripciones a la nube.</p>
+      <div class="hero-actions">
+        <a href="#precios" class="btn btn-primary">Prueba 30 días gratis</a>
+        <a href="#vista" class="btn btn-ghost">Ver el sistema por dentro</a>
+      </div>
+      <div class="hero-meta">
+        <div><strong>+8</strong> cotos y fraccionamientos configurables</div>
+        <div><strong>OCR</strong> en tiempo real sobre RTSP o webcam</div>
+        <div><strong>Excel</strong> como base de datos, sin nube obligatoria</div>
+      </div>
+    </div>
+
+    <div class="scan-card">
+      <div class="scan-card-top">
+        <div class="scan-dots"><span></span><span></span><span></span></div>
+        <div class="scan-title">CÁMARA · CASETA PRINCIPAL</div>
+      </div>
+      <div class="cam-window">
+        <div class="cam-tag">EN VIVO</div>
+        <div class="scanline"></div>
+        <div class="plate-box" id="plateBox">JGH-234-A</div>
+      </div>
+      <div class="scan-result">
+        <span>✅</span>
+        <span><b id="plateEcho">JGH-234-A</b> reconocida — confianza <span id="confVal">92%</span>. Visita frecuente detectada.</span>
+      </div>
+      <div class="scan-foot">
+        <span>Lectura automática (LPR)</span>
+        <span>Canal 3 · Dahua IP</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section id="como-funciona">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Cómo funciona</span>
+      <h2>De la caseta al registro, en cuatro pasos</h2>
+      <p>Todo el proceso corre solo, en segundo plano, mientras el guardia sigue atendiendo la caseta.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>El vehículo llega</h3>
+        <p>La cámara Dahua o la webcam de la caseta capturan la placa en video, sin que nadie tenga que apuntar nada.</p>
+        <span class="step-arrow">→</span>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>El OCR lee la placa</h3>
+        <p>El sistema reconoce el texto de la placa al vuelo y muestra el nivel de confianza de la lectura.</p>
+        <span class="step-arrow">→</span>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Cruza el historial</h3>
+        <p>Revisa en el momento si la placa está bloqueada, es morosa o corresponde a una visita frecuente.</p>
+        <span class="step-arrow">→</span>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h3>El guardia confirma</h3>
+        <p>Con un clic se guarda la entrada en el Excel, con foto, hora y motivo de visita.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FUNCIONES -->
+<section id="funciones">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Funciones</span>
+      <h2>Todo lo que necesita una caseta de verdad</h2>
+      <p>Pensado para guardias, administradores y consejos de vigilancia de fraccionamientos.</p>
+    </div>
+    <div class="features">
+      <div class="feature">
+        <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/></svg></div>
+        <h3>Lectura de placas (OCR)</h3>
+        <p>Reconoce la placa desde la cámara en tiempo real, sin que el guardia la escriba a mano.</p>
+      </div>
+      <div class="feature">
+        <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div>
+        <h3>Cámaras Dahua + webcam</h3>
+        <p>Conecta cámaras IP por RTSP en varios canales, o usa cualquier webcam local si aún no tienes cámaras.</p>
+      </div>
+      <div class="feature">
+        <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l9-3 9 3v6c0 5-4 8.5-9 9-5-.5-9-4-9-9V6z"/></svg></div>
+        <h3>Placas bloqueadas</h3>
+        <p>Marca vehículos vetados y recibe una alerta clara antes de dejarlos pasar.</p>
+      </div>
+      <div class="feature">
+        <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <h3>Historial y visitas frecuentes</h3>
+        <p>Busca cualquier placa y descubre en segundos con qué frecuencia entra y a qué casa visita.</p>
+      </div>
+      <div class="feature">
+        <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <h3>Placas morosas</h3>
+        <p>Lista independiente para casas con adeudo, con aviso automático al guardia al reconocer la placa.</p>
+      </div>
+      <div class="feature">
+        <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 15l4-5 3 3 5-7"/></svg></div>
+        <h3>Base de datos en Excel</h3>
+        <p>Toda la información vive en un archivo .xlsx en tu propia computadora, sin depender de la nube.</p>
+      </div>
+      <div class="feature">
+        <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6M20 20v-6h-6"/><path d="M5 15a7 7 0 0012.9 2.9M19 9A7 7 0 006.1 6.1"/></svg></div>
+        <h3>Respaldos automáticos</h3>
+        <p>Copia de seguridad nocturna y manual, para que nunca se pierda un registro de acceso.</p>
+      </div>
+      <div class="feature">
+        <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h5"/></svg></div>
+        <h3>Usuarios y roles</h3>
+        <p>Cuentas separadas para administrador y guardias, cada una con su propia contraseña.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISTA PREVIA / SKETCH -->
+<section id="vista">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Vista previa</span>
+      <h2>Así se ve por dentro</h2>
+      <p>Una pantalla clara para el guardia y un panel de control para el administrador.</p>
+    </div>
+    <div class="app-mock">
+      <div class="app-mock-bar">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <div class="path">CasetaPro — Caseta Principal</div>
+        <div class="path">GRUPO CoronaParra</div>
+      </div>
+      <div class="app-mock-body">
+        <div class="app-sidebar">
+          <div class="u active"><span class="dot"></span> Registrar entrada</div>
+          <div class="u"><span class="dot"></span> Buscar historial</div>
+          <div class="u"><span class="dot"></span> Placas bloqueadas</div>
+          <div class="u"><span class="dot"></span> Placas morosas</div>
+          <div class="u"><span class="dot"></span> Usuarios</div>
+          <div class="u"><span class="dot"></span> Respaldos</div>
+        </div>
+        <div class="app-main">
+          <div class="app-main-row">
+            <h4>Últimos accesos registrados</h4>
+            <span class="conf-pill">OCR activo · 92% confianza</span>
+          </div>
+          <table class="mock-table">
+            <thead>
+              <tr><th>Hora</th><th>Placa</th><th>Coto / Casa</th><th>Motivo</th><th>Estado</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>08:42</td><td class="plate">JGH-234-A</td><td>Pedreira 21</td><td>Familiar</td><td><span class="tag freq">Frecuente</span></td></tr>
+              <tr><td>08:39</td><td class="plate">RTZ-902-C</td><td>Alba 108</td><td>Paquetería</td><td><span class="tag ok">Normal</span></td></tr>
+              <tr><td>08:31</td><td class="plate">MXP-118-B</td><td>Agrela 44</td><td>Visita</td><td><span class="tag block">Bloqueada</span></td></tr>
+              <tr><td>08:20</td><td class="plate">HDT-455-D</td><td>Valiño 9</td><td>Jardinería</td><td><span class="tag ok">Normal</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRECIOS -->
+<section id="precios">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Precios</span>
+      <h2>Un plan para cada tamaño de caseta</h2>
+      <p>Sin contratos forzosos. Cambia de plan cuando lo necesites.</p>
+    </div>
+    <div class="pricing">
+      <div class="plan">
+        <h3>Free</h3>
+        <div class="price">$0 <small>MXN / mes</small></div>
+        <p class="desc">Para probar el sistema en una sola caseta.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>1 usuario (guardia)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Registro manual de accesos</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Base de datos en Excel</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>1 webcam local</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Historial de últimos 7 días</li>
+        </ul>
+        <a href="#contacto" class="btn btn-ghost btn-block" data-plan="Free">Comenzar gratis</a>
+      </div>
+
+      <div class="plan">
+        <h3>Pro</h3>
+        <div class="price">$15 <span>MXN / mes</span></div>
+        <p class="desc">Para una caseta con cámara y OCR automático.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Todo lo del plan Free</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Lectura de placas (OCR) automática</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Hasta 3 cámaras (Dahua o webcam)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Placas bloqueadas y morosas</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Respaldo automático diario</li>
+        </ul>
+        <a href="#contacto" class="btn btn-ghost btn-block" data-plan="Pro">Elegir Pro</a>
+      </div>
+
+      <div class="plan featured">
+        <span class="plan-badge">Más elegido</span>
+        <h3>Max</h3>
+        <div class="price">$30 <span>MXN / mes</span></div>
+        <p class="desc">Para fraccionamientos con varias casetas y roles.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Todo lo del plan Pro</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Hasta 8 cámaras Dahua / NVR</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Lectura automática LPR en segundo plano</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Usuarios y roles (admin / guardia)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Alertas de morosos en tiempo real</li>
+        </ul>
+        <a href="#contacto" class="btn btn-primary btn-block" data-plan="Max">Elegir Max</a>
+      </div>
+
+      <div class="plan">
+        <h3>Pro Max</h3>
+        <div class="price">$50 <span>MXN / mes</span></div>
+        <p class="desc">Todas las funciones, para el fraccionamiento completo.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Todo lo del plan Max</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Cámaras ilimitadas</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Multi-caseta y multi-fraccionamiento</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Reportes y exportación avanzada</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Soporte prioritario dedicado</li>
+        </ul>
+        <a href="#contacto" class="btn btn-ghost btn-block" data-plan="Pro Max">Elegir Pro Max</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OPINIONES -->
+<section id="opiniones">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Opiniones</span>
+      <h2>Lo que dicen quienes ya lo usan en su caseta</h2>
+    </div>
+    <div class="testimonials">
+      <div class="testi">
+        <div class="stars">★★★★★</div>
+        <p>"Antes el guardia anotaba las placas a mano y a veces se le pasaban visitas bloqueadas. Con el OCR y la alerta automática, eso ya no vuelve a pasar."</p>
+        <div class="testi-who">
+          <div class="avatar">KR</div>
+          <div><div class="name">Karina Ramírez</div><div class="role">Administradora, Coto Los Encinos</div></div>
+        </div>
+      </div>
+      <div class="testi">
+        <div class="stars">★★★★★</div>
+        <p>"Me gusta que no necesito internet para trabajar: todo se guarda en el Excel de la computadora de la caseta y hace su respaldo solo en la noche."</p>
+        <div class="testi-who">
+          <div class="avatar">BM</div>
+          <div><div class="name">Beto Martínez</div><div class="role">Guardia de caseta</div></div>
+        </div>
+      </div>
+      <div class="testi">
+        <div class="stars">★★★★★</div>
+        <p>"El consejo de vigilancia por fin puede consultar quién entró y cuándo sin pedirle el cuaderno al guardia. La lista de morosos ha evitado varias discusiones."</p>
+        <div class="testi-who">
+          <div class="avatar">FQ</div>
+          <div><div class="name">Lic. Fernando Quintero</div><div class="role">Consejo de vigilancia</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feedback-card">
+      <h3>¿Ya usas CasetaPro? Cuéntanos tu experiencia</h3>
+      <p>Tu opinión nos ayuda a mejorar y podría aparecer en esta página.</p>
+      <form id="feedbackForm" class="contact-form">
+        <div class="star-picker" id="starPicker">
+          <input type="radio" name="rating" id="s5" value="5"><label for="s5">★</label>
+          <input type="radio" name="rating" id="s4" value="4"><label for="s4">★</label>
+          <input type="radio" name="rating" id="s3" value="3"><label for="s3">★</label>
+          <input type="radio" name="rating" id="s2" value="2"><label for="s2">★</label>
+          <input type="radio" name="rating" id="s1" value="1"><label for="s1">★</label>
+        </div>
+        <label for="fbNombre" style="font-size:12px;color:var(--text-dimmer);">Nombre</label>
+        <input type="text" id="fbNombre" placeholder="Tu nombre" required style="margin:4px 0 12px;">
+        <label for="fbFraccionamiento" style="font-size:12px;color:var(--text-dimmer);">Fraccionamiento (opcional)</label>
+        <input type="text" id="fbFraccionamiento" placeholder="Nombre de tu fraccionamiento" style="margin:4px 0 12px;">
+        <label for="fbComentario" style="font-size:12px;color:var(--text-dimmer);">Tu opinión</label>
+        <textarea id="fbComentario" placeholder="¿Qué te ha parecido CasetaPro?" required style="margin:4px 0 16px;"></textarea>
+        <button type="submit" class="btn btn-primary btn-block">Enviar opinión</button>
+        <div class="feedback-status" id="feedbackStatus"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2>Antes de que preguntes</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>¿Necesito internet para usarlo?</summary>
+        <p>No. El registro de accesos y la base de datos en Excel funcionan sin conexión. Solo se necesita red local si vas a conectar cámaras Dahua por RTSP.</p>
+      </details>
+      <details>
+        <summary>¿Qué cámaras son compatibles?</summary>
+        <p>Cámaras Dahua IP por RTSP en varios canales al mismo tiempo, además de cualquier webcam USB o integrada en la computadora de la caseta.</p>
+      </details>
+      <details>
+        <summary>¿Puedo cambiar de plan cuando quiera?</summary>
+        <p>Sí. Puedes subir o bajar de plan en el momento en que lo necesites, sin perder tu historial ni tu configuración de cotos y casas.</p>
+      </details>
+      <details>
+        <summary>¿Cómo se paga?</summary>
+        <p>Aceptamos tarjeta y transferencia. Escríbenos desde el formulario de contacto indicando el plan que quieres y te ayudamos a activarlo.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="wrap">
+    <div class="contact-panel">
+      <div>
+        <span class="eyebrow">Contacto</span>
+        <h2>Pon tu caseta al día esta semana</h2>
+        <p>Cuéntanos cuántos cotos y casetas tiene tu fraccionamiento y te ayudamos a elegir el plan correcto, con 30 días de prueba incluidos.</p>
+        <div class="contact-info">
+          <div>✉ joshuajeramel123@imail.com</div>
+          <div>☎ 33-5198-5558</div>
+          <div>GRUPO CoronaParra — CasetaPro v1.3</div>
+        </div>
+      </div>
+      <form class="contact-form" id="contactForm">
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" placeholder="Tu nombre" required>
+        <label for="correo">Correo</label>
+        <input type="email" id="correo" placeholder="tucorreo@ejemplo.com" required>
+        <label for="plan">Plan de interés</label>
+        <select id="plan">
+          <option>Free</option>
+          <option>Pro — $15 MXN/mes</option>
+          <option selected>Max — $30 MXN/mes</option>
+          <option>Pro Max — $50 MXN/mes</option>
+        </select>
+        <label for="mensaje">Mensaje</label>
+        <textarea id="mensaje" placeholder="Cuéntanos sobre tu fraccionamiento (cotos, casetas, cámaras...)"></textarea>
+        <button type="submit" class="btn btn-primary btn-block">Enviar solicitud</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <div class="brand">
+        <span class="brand-mark" style="width:28px;height:28px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" style="width:16px;height:16px;"><path d="M4 12l6-8 10 8-10 8-6-8z"/></svg>
+        </span>
+        CasetaPro
+      </div>
+      <div class="foot-links">
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#funciones">Funciones</a>
+        <a href="#precios">Precios</a>
+        <a href="#opiniones">Opiniones</a>
+      </div>
+    </div>
+    <div class="foot-note">© 2026 GRUPO CoronaParra · CasetaPro. Todos los derechos reservados.</div>
+  </div>
+</footer>
+
+<script>
+  // mobile menu (simple show/hide of links as a stacked panel)
+  const toggle = document.getElementById('menuToggle');
+  const links = document.querySelector('.nav-links');
+  toggle.addEventListener('click', () => {
+    const isOpen = links.style.display === 'flex';
+    links.style.display = isOpen ? 'none' : 'flex';
+    links.style.cssText += isOpen ? '' : 'position:absolute;top:72px;left:0;right:0;background:#0d0a1e;flex-direction:column;padding:20px 24px;gap:18px;border-bottom:1px solid rgba(139,92,246,.2);';
+  });
+
+  // plate cycling in the hero scan card
+  const plates = ['JGH-234-A','RTZ-902-C','MXP-118-B','HDT-455-D'];
+  const confidences = [92, 88, 95, 84];
+  let i = 0;
+  const plateBox = document.getElementById('plateBox');
+  const plateEcho = document.getElementById('plateEcho');
+  const confVal = document.getElementById('confVal');
+  setInterval(() => {
+    i = (i + 1) % plates.length;
+    plateBox.style.opacity = 0;
+    setTimeout(() => {
+      plateBox.textContent = plates[i];
+      plateEcho.textContent = plates[i];
+      confVal.textContent = confidences[i] + '%';
+      plateBox.style.opacity = 1;
+    }, 220);
+  }, 2800);
+  plateBox.style.transition = 'opacity .2s ease';
+
+  // ── PAGOS ────────────────────────────────────────────────────────────────
+  // Pega aquí tus links de pago (Stripe Payment Link, suscripción de Mercado
+  // Pago, etc.) cuando los tengas. Mientras un plan tenga '' vacío, su botón
+  // seguirá llevando al formulario de contacto en lugar de cobrar.
+  const PAYMENT_LINKS = {
+    'Free':    '',
+    'Pro':     '', // ej: 'https://buy.stripe.com/xxxxxxx'
+    'Max':     '', // ej: 'https://buy.stripe.com/yyyyyyy'
+    'Pro Max': ''  // ej: 'https://buy.stripe.com/zzzzzzz'
+  };
+
+  // pricing CTA: si hay link de pago lo abre, si no, precarga el plan en el formulario de contacto
+  document.querySelectorAll('.plan a[data-plan]').forEach(a => {
+    a.addEventListener('click', (e) => {
+      const wanted = a.dataset.plan;
+      const link = PAYMENT_LINKS[wanted];
+      if (link) {
+        e.preventDefault();
+        window.open(link, '_blank');
+        return;
+      }
+      const planSelect = document.getElementById('plan');
+      for (const opt of planSelect.options) {
+        if (opt.text.startsWith(wanted)) { planSelect.value = opt.value; break; }
+      }
+    });
+  });
+
+  // ── OPINIONES ────────────────────────────────────────────────────────────
+  // Crea una cuenta gratis en https://formspree.io, crea un formulario y
+  // reemplaza 'TU_FORM_ID' con el ID que te dan (algo como 'abcdwxyz').
+  const FEEDBACK_ENDPOINT = 'https://formspree.io/f/TU_FORM_ID';
+
+  document.getElementById('feedbackForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const status = document.getElementById('feedbackStatus');
+    const rating = document.querySelector('input[name="rating"]:checked');
+    if (!rating) {
+      status.className = 'feedback-status err';
+      status.textContent = 'Por favor selecciona una calificación con las estrellas.';
+      return;
+    }
+    const payload = {
+      calificacion: rating.value + ' estrellas',
+      nombre: document.getElementById('fbNombre').value,
+      fraccionamiento: document.getElementById('fbFraccionamiento').value,
+      comentario: document.getElementById('fbComentario').value
+    };
+    try {
+      const res = await fetch(FEEDBACK_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (res.ok) {
+        status.className = 'feedback-status ok';
+        status.textContent = '¡Gracias por tu opinión! La revisaremos pronto.';
+        e.target.reset();
+      } else {
+        throw new Error('Formspree respondió con error');
+      }
+    } catch (err) {
+      status.className = 'feedback-status err';
+      status.textContent = 'No se pudo enviar. Intenta de nuevo o escríbenos directo al correo.';
+    }
+  });
+
+  // contact form opens the user's email client with a prefilled message
+  document.getElementById('contactForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const nombre = document.getElementById('nombre').value;
+    const correo = document.getElementById('correo').value;
+    const plan = document.getElementById('plan').value;
+    const mensaje = document.getElementById('mensaje').value;
+    const body = `Nombre: ${nombre}%0ACorreo: ${correo}%0APlan de interés: ${plan}%0A%0A${encodeURIComponent(mensaje)}`;
+    window.location.href = `mailto:joshuajeramel123@imail.com?subject=${encodeURIComponent('Solicitud de plan CasetaPro - ' + plan)}&body=${body}`;
+  });
+</script>
+
+</body>
+</html>
