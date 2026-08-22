@@ -196,6 +196,27 @@
   .feature h3{font-size:15px;margin-bottom:6px;}
   .feature p{font-size:13.5px;color:var(--text-dim);}
 
+  /* VALUE STRIP (differentiators) */
+  .value-strip{
+    background:linear-gradient(135deg, rgba(139,92,246,.14), rgba(34,211,238,.06));
+    border:1px solid var(--card-border);
+    border-radius:var(--radius);
+    padding:36px 32px;
+    margin-top:44px;
+  }
+  .value-strip-head{display:flex;align-items:baseline;gap:14px;margin-bottom:22px;flex-wrap:wrap;}
+  .value-strip-head h3{font-size:19px;}
+  .value-strip-head span{font-size:13px;color:var(--text-dim);}
+  .value-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+  .value-item{display:flex;gap:12px;align-items:flex-start;}
+  .value-item .vcheck{
+    width:26px;height:26px;border-radius:50%;flex-shrink:0;
+    background:rgba(74,222,128,.14);border:1px solid rgba(74,222,128,.35);
+    display:flex;align-items:center;justify-content:center;color:#4ade80;font-size:13px;font-weight:700;
+  }
+  .value-item p{font-size:13.5px;color:var(--text-dim);line-height:1.5;}
+  .value-item p b{color:var(--text);font-weight:600;}
+
   /* MOCKUP / SKETCH */
   .app-mock{
     background:linear-gradient(180deg,#161129,#0e0b20);
@@ -214,9 +235,18 @@
   .app-mock-bar .path{font-family:var(--font-mono);font-size:11px;color:var(--text-dimmer);}
   .app-mock-body{display:grid;grid-template-columns:200px 1fr;min-height:360px;}
   .app-sidebar{border-right:1px solid rgba(139,92,246,.12);padding:18px 12px;}
-  .app-sidebar .u{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px;font-size:13px;color:var(--text-dim);margin-bottom:4px;}
+  .app-sidebar .u{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px;font-size:13px;color:var(--text-dim);margin-bottom:4px;cursor:pointer;transition:background .15s,color .15s;user-select:none;}
+  .app-sidebar .u:hover{background:rgba(139,92,246,.09);color:var(--text);}
   .app-sidebar .u.active{background:rgba(139,92,246,.16);color:#fff;}
   .app-sidebar .u span.dot{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.5;}
+  .app-panel-placeholder{padding:46px 16px;text-align:center;color:var(--text-dimmer);border:1px dashed rgba(139,92,246,.25);border-radius:10px;font-size:13px;line-height:1.7;}
+  .app-panel-placeholder strong{display:block;color:var(--text);font-size:14.5px;margin-bottom:6px;}
+  .app-search-row{margin-bottom:14px;}
+  .app-search{
+    width:100%;background:rgba(10,8,23,.6);border:1px solid rgba(139,92,246,.25);border-radius:9px;
+    padding:9px 12px;color:var(--text);font-family:var(--font-body);font-size:13px;
+  }
+  .app-search:focus{border-color:var(--violet);outline:none;}
   .app-main{padding:22px;}
   .app-main-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
   .app-main-row h4{font-size:14px;color:var(--text-dim);font-weight:500;}
@@ -242,6 +272,7 @@
   .plan .price{font-family:var(--font-mono);font-size:36px;font-weight:700;margin-bottom:2px;}
   .plan .price span{font-size:14px;color:var(--text-dimmer);font-weight:400;}
   .plan .price small{font-size:14px;color:var(--text-dimmer);font-weight:400;}
+  .plan .price-sub{font-size:12px;color:#4ade80;font-weight:500;margin-bottom:14px;min-height:15px;}
   .plan .desc{font-size:13px;color:var(--text-dim);margin-bottom:20px;min-height:34px;}
   .plan ul{margin-bottom:24px;flex:1;}
   .plan li{
@@ -283,6 +314,36 @@
   .feedback-status.ok{display:block;background:rgba(74,222,128,.1);color:#bbf7d0;border:1px solid rgba(74,222,128,.28);}
   .feedback-status.err{display:block;background:rgba(248,113,113,.1);color:#fca5a5;border:1px solid rgba(248,113,113,.28);}
 
+  /* WHATSAPP */
+  .whatsapp-float{
+    position:fixed;right:26px;bottom:26px;z-index:60;
+    width:58px;height:58px;border-radius:50%;
+    background:#25D366;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 30px rgba(37,211,102,.45);
+    transition:transform .15s ease;
+  }
+  .whatsapp-float:hover{transform:scale(1.08);}
+  .whatsapp-float svg{width:30px;height:30px;}
+  .whatsapp-float::before{
+    content:'';position:absolute;inset:0;border-radius:50%;
+    background:#25D366;opacity:.6;
+    animation:wa-pulse 2.2s ease-out infinite;
+  }
+  @keyframes wa-pulse{0%{transform:scale(1);opacity:.5;}100%{transform:scale(1.7);opacity:0;}}
+  .wa-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+  .wa-chip{
+    display:inline-flex;align-items:center;gap:7px;
+    background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.35);
+    color:#8ff0b0;font-size:12.5px;padding:8px 13px;border-radius:20px;
+    transition:background .15s ease;
+  }
+  .wa-chip:hover{background:rgba(37,211,102,.2);}
+  .wa-chip svg{width:14px;height:14px;flex-shrink:0;}
+  @media (prefers-reduced-motion:reduce){
+    .whatsapp-float::before{animation:none;}
+  }
+
   /* FAQ */
   .faq{max-width:760px;margin:0 auto;}
   details{
@@ -323,6 +384,7 @@
     .hero-grid{grid-template-columns:1fr;}
     .steps{grid-template-columns:repeat(2,1fr);}
     .features{grid-template-columns:repeat(2,1fr);}
+    .value-grid{grid-template-columns:repeat(2,1fr);}
     .pricing{grid-template-columns:repeat(2,1fr);}
     .testimonials{grid-template-columns:1fr;}
     .contact-panel{grid-template-columns:1fr;padding:32px;}
@@ -333,7 +395,9 @@
     .hero h1{font-size:36px;}
     .steps{grid-template-columns:1fr;}
     .features{grid-template-columns:1fr;}
+    .value-grid{grid-template-columns:1fr;}
     .pricing{grid-template-columns:1fr;}
+    .pricing.pricing-2col{grid-template-columns:1fr;}
     .app-mock-body{grid-template-columns:1fr;}
     .app-sidebar{display:none;}
     section{padding:64px 0;}
@@ -499,6 +563,31 @@
         <p>Cuentas separadas para administrador y guardias, cada una con su propia contraseña.</p>
       </div>
     </div>
+
+    <div class="value-strip">
+      <div class="value-strip-head">
+        <h3>Por qué CasetaPro y no otra opción</h3>
+        <span>Lo que hace diferente a este sistema, en cuatro puntos</span>
+      </div>
+      <div class="value-grid">
+        <div class="value-item">
+          <span class="vcheck">✓</span>
+          <p><b>Cero inversión extra.</b> No necesitas comprar servidores, licencias adicionales ni contratar infraestructura nueva.</p>
+        </div>
+        <div class="value-item">
+          <span class="vcheck">✓</span>
+          <p><b>Cero instalaciones extra.</b> Se ejecuta en la computadora que ya tiene la caseta, sin instalar nada adicional.</p>
+        </div>
+        <div class="value-item">
+          <span class="vcheck">✓</span>
+          <p><b>Funciona sin internet.</b> El registro, el OCR y el Excel operan localmente, aunque se caiga la conexión.</p>
+        </div>
+        <div class="value-item">
+          <span class="vcheck">✓</span>
+          <p><b>Respaldos disponibles siempre.</b> Consulta y revisa tus respaldos a la hora que los necesites, sin esperar a nadie.</p>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -517,30 +606,32 @@
         <div class="path">GRUPO CoronaParra</div>
       </div>
       <div class="app-mock-body">
-        <div class="app-sidebar">
-          <div class="u active"><span class="dot"></span> Registrar entrada</div>
-          <div class="u"><span class="dot"></span> Buscar historial</div>
-          <div class="u"><span class="dot"></span> Placas bloqueadas</div>
-          <div class="u"><span class="dot"></span> Placas morosas</div>
-          <div class="u"><span class="dot"></span> Usuarios</div>
-          <div class="u"><span class="dot"></span> Respaldos</div>
+        <div class="app-sidebar" id="appSidebar">
+          <div class="u active" data-panel="registrar"><span class="dot"></span> Registrar entrada</div>
+          <div class="u" data-panel="historial"><span class="dot"></span> Buscar historial</div>
+          <div class="u" data-panel="bloqueadas"><span class="dot"></span> Placas bloqueadas</div>
+          <div class="u" data-panel="morosas"><span class="dot"></span> Placas morosas</div>
+          <div class="u" data-panel="usuarios"><span class="dot"></span> Usuarios</div>
+          <div class="u" data-panel="respaldos"><span class="dot"></span> Respaldos</div>
         </div>
         <div class="app-main">
           <div class="app-main-row">
-            <h4>Últimos accesos registrados</h4>
+            <h4 id="appPanelTitle">Últimos accesos registrados</h4>
             <span class="conf-pill">OCR activo · 92% confianza</span>
           </div>
-          <table class="mock-table">
-            <thead>
-              <tr><th>Hora</th><th>Placa</th><th>Coto / Casa</th><th>Motivo</th><th>Estado</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>08:42</td><td class="plate">JGH-234-A</td><td>Pedreira 21</td><td>Familiar</td><td><span class="tag freq">Frecuente</span></td></tr>
-              <tr><td>08:39</td><td class="plate">RTZ-902-C</td><td>Alba 108</td><td>Paquetería</td><td><span class="tag ok">Normal</span></td></tr>
-              <tr><td>08:31</td><td class="plate">MXP-118-B</td><td>Agrela 44</td><td>Visita</td><td><span class="tag block">Bloqueada</span></td></tr>
-              <tr><td>08:20</td><td class="plate">HDT-455-D</td><td>Valiño 9</td><td>Jardinería</td><td><span class="tag ok">Normal</span></td></tr>
-            </tbody>
-          </table>
+          <div id="appPanelContent">
+            <table class="mock-table">
+              <thead>
+                <tr><th>Hora</th><th>Placa</th><th>Coto / Casa</th><th>Motivo</th><th>Estado</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>08:42</td><td class="plate">JGH-234-A</td><td>Pedreira 21</td><td>Familiar</td><td><span class="tag freq">Frecuente</span></td></tr>
+                <tr><td>08:39</td><td class="plate">RTZ-902-C</td><td>Alba 108</td><td>Paquetería</td><td><span class="tag ok">Normal</span></td></tr>
+                <tr><td>08:31</td><td class="plate">MXP-118-B</td><td>Agrela 44</td><td>Visita</td><td><span class="tag block">Bloqueada</span></td></tr>
+                <tr><td>08:20</td><td class="plate">HDT-455-D</td><td>Valiño 9</td><td>Jardinería</td><td><span class="tag ok">Normal</span></td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </div>
@@ -552,14 +643,15 @@
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">Precios</span>
-      <h2>Un plan para cada tamaño de caseta</h2>
-      <p>Sin contratos forzosos. Cambia de plan cuando lo necesites.</p>
+      <h2>Simple: pruébalo gratis, luego un solo plan</h2>
+      <p>Sin niveles confusos. Un plan con todo incluido.</p>
     </div>
-    <div class="pricing">
+    <div class="pricing pricing-2col">
       <div class="plan">
-        <h3>Free</h3>
-        <div class="price">$0 <small>MXN / mes</small></div>
-        <p class="desc">Para probar el sistema en una sola caseta.</p>
+        <h3>Prueba gratis</h3>
+        <div class="price">$0 <small>MXN / 30 días</small></div>
+        <div class="price-sub">Sin tarjeta requerida</div>
+        <p class="desc">Para probar el sistema completo en una sola caseta durante tu primer mes.</p>
         <ul>
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>1 usuario (guardia)</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Registro manual de accesos</li>
@@ -567,49 +659,30 @@
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>1 webcam local</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Historial de últimos 7 días</li>
         </ul>
-        <a href="#contacto" class="btn btn-ghost btn-block" data-plan="Free">Comenzar gratis</a>
-      </div>
-
-      <div class="plan">
-        <h3>Pro</h3>
-        <div class="price">$15 <span>MXN / mes</span></div>
-        <p class="desc">Para una caseta con cámara y OCR automático.</p>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Todo lo del plan Free</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Lectura de placas (OCR) automática</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Hasta 3 cámaras (Dahua o webcam)</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Placas bloqueadas y morosas</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Respaldo automático diario</li>
-        </ul>
-        <a href="#contacto" class="btn btn-ghost btn-block" data-plan="Pro">Elegir Pro</a>
+        <a href="#contacto" class="btn btn-ghost btn-block" data-plan="Free">Iniciar prueba gratis</a>
       </div>
 
       <div class="plan featured">
-        <span class="plan-badge">Más elegido</span>
-        <h3>Max</h3>
-        <div class="price">$30 <span>MXN / mes</span></div>
-        <p class="desc">Para fraccionamientos con varias casetas y roles.</p>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Todo lo del plan Pro</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Hasta 8 cámaras Dahua / NVR</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Lectura automática LPR en segundo plano</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Usuarios y roles (admin / guardia)</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Alertas de morosos en tiempo real</li>
-        </ul>
-        <a href="#contacto" class="btn btn-primary btn-block" data-plan="Max">Elegir Max</a>
-      </div>
-
-      <div class="plan">
-        <h3>Pro Max</h3>
+        <span class="plan-badge">Todo incluido</span>
+        <h3>CasetaPro</h3>
         <div class="price">$50 <span>MXN / mes</span></div>
-        <p class="desc">Todas las funciones, para el fraccionamiento completo.</p>
+        <div class="price-sub">&nbsp;</div>
+        <p class="desc">Un solo plan, con todas las funciones, para cualquier fraccionamiento.</p>
         <ul>
+<<<<<<< Updated upstream
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Todo lo del plan Max</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Cámaras ilimitadas</li>
+=======
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Lectura de placas (OCR) automática</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Cámaras Dahua / NVR ilimitadas + webcam</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Placas bloqueadas y morosas, con alertas en tiempo real</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Usuarios y roles (admin / guardia)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Respaldo automático diario</li>
+>>>>>>> Stashed changes
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Reportes y exportación avanzada</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Soporte prioritario dedicado</li>
         </ul>
-        <a href="#contacto" class="btn btn-ghost btn-block" data-plan="Pro Max">Elegir Pro Max</a>
+        <a href="#contacto" class="btn btn-primary btn-block" data-plan="CasetaPro">Elegir CasetaPro — $50/mes</a>
       </div>
     </div>
   </div>
@@ -691,11 +764,11 @@
       </details>
       <details>
         <summary>¿Puedo cambiar de plan cuando quiera?</summary>
-        <p>Sí. Puedes subir o bajar de plan en el momento en que lo necesites, sin perder tu historial ni tu configuración de cotos y casas.</p>
+        <p>Sí. Puedes pasar de la prueba gratis al plan de pago en el momento en que lo necesites, sin perder tu historial ni tu configuración de cotos y casas.</p>
       </details>
       <details>
         <summary>¿Cómo se paga?</summary>
-        <p>Aceptamos tarjeta y transferencia. Escríbenos desde el formulario de contacto indicando el plan que quieres y te ayudamos a activarlo.</p>
+        <p>Aceptamos tarjeta y transferencia. Escríbenos desde el formulario de contacto o por WhatsApp indicando que quieres activar el plan y te ayudamos.</p>
       </details>
     </div>
   </div>
@@ -710,9 +783,23 @@
         <h2>Pon tu caseta al día esta semana</h2>
         <p>Cuéntanos cuántos cotos y casetas tiene tu fraccionamiento y te ayudamos a elegir el plan correcto, con 30 días de prueba incluidos.</p>
         <div class="contact-info">
-          <div>✉ joshuajeramel123@imail.com</div>
+          <div>✉ joshuajeramel123@gmail.com</div>
           <div>☎ 33-5198-5558</div>
           <div>GRUPO CoronaParra — CasetaPro v1.3</div>
+        </div>
+        <div class="wa-chips">
+          <a class="wa-chip" target="_blank" href="https://wa.me/523351985558?text=Hola%2C%20quiero%20la%20prueba%20gratis%20de%2030%20d%C3%ADas%20de%20CasetaPro">
+            <svg viewBox="0 0 24 24" fill="#25D366"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm5.8 14.2c-.3.7-1.4 1.3-2.2 1.5-.6.1-1.3.2-3.9-.8-3.3-1.4-5.4-4.7-5.6-4.9-.2-.2-1.3-1.8-1.3-3.4s.8-2.4 1.1-2.8c.3-.3.6-.4.8-.4h.6c.2 0 .5-.1.7.6.3.7.9 2.4 1 2.6.1.2.1.4 0 .6-.1.2-.2.4-.4.6-.2.2-.4.5-.6.6-.2.2-.4.4-.2.7.2.4.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.8.4.1.6.1.8-.1.2-.3.9-1 1.1-1.4.2-.3.5-.3.8-.2.3.1 2 1 2.4 1.1.4.2.6.3.7.4.1.2.1.9-.2 1.6z"/></svg>
+            Prueba gratis de 30 días
+          </a>
+          <a class="wa-chip" target="_blank" href="https://wa.me/523351985558?text=Hola%2C%20tengo%20dudas%20sobre%20los%20planes%20y%20precios%20de%20CasetaPro">
+            <svg viewBox="0 0 24 24" fill="#25D366"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm5.8 14.2c-.3.7-1.4 1.3-2.2 1.5-.6.1-1.3.2-3.9-.8-3.3-1.4-5.4-4.7-5.6-4.9-.2-.2-1.3-1.8-1.3-3.4s.8-2.4 1.1-2.8c.3-.3.6-.4.8-.4h.6c.2 0 .5-.1.7.6.3.7.9 2.4 1 2.6.1.2.1.4 0 .6-.1.2-.2.4-.4.6-.2.2-.4.5-.6.6-.2.2-.4.4-.2.7.2.4.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.8.4.1.6.1.8-.1.2-.3.9-1 1.1-1.4.2-.3.5-.3.8-.2.3.1 2 1 2.4 1.1.4.2.6.3.7.4.1.2.1.9-.2 1.6z"/></svg>
+            Dudas sobre precios
+          </a>
+          <a class="wa-chip" target="_blank" href="https://wa.me/523351985558?text=Hola%2C%20necesito%20soporte%20t%C3%A9cnico%20con%20CasetaPro">
+            <svg viewBox="0 0 24 24" fill="#25D366"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm5.8 14.2c-.3.7-1.4 1.3-2.2 1.5-.6.1-1.3.2-3.9-.8-3.3-1.4-5.4-4.7-5.6-4.9-.2-.2-1.3-1.8-1.3-3.4s.8-2.4 1.1-2.8c.3-.3.6-.4.8-.4h.6c.2 0 .5-.1.7.6.3.7.9 2.4 1 2.6.1.2.1.4 0 .6-.1.2-.2.4-.4.6-.2.2-.4.5-.6.6-.2.2-.4.4-.2.7.2.4.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.8.4.1.6.1.8-.1.2-.3.9-1 1.1-1.4.2-.3.5-.3.8-.2.3.1 2 1 2.4 1.1.4.2.6.3.7.4.1.2.1.9-.2 1.6z"/></svg>
+            Soporte técnico
+          </a>
         </div>
       </div>
       <form class="contact-form" id="contactForm">
@@ -722,10 +809,8 @@
         <input type="email" id="correo" placeholder="tucorreo@ejemplo.com" required>
         <label for="plan">Plan de interés</label>
         <select id="plan">
-          <option>Free</option>
-          <option>Pro — $15 MXN/mes</option>
-          <option selected>Max — $30 MXN/mes</option>
-          <option>Pro Max — $50 MXN/mes</option>
+          <option>Free — prueba gratis de 30 días</option>
+          <option selected>CasetaPro — $50 MXN/mes</option>
         </select>
         <label for="mensaje">Mensaje</label>
         <textarea id="mensaje" placeholder="Cuéntanos sobre tu fraccionamiento (cotos, casetas, cámaras...)"></textarea>
@@ -784,15 +869,116 @@
   }, 2800);
   plateBox.style.transition = 'opacity .2s ease';
 
+  // ── VISTA PREVIA (sidebar de la app-mock) ──────────────────────────────────
+  const appTablaHTML = `
+    <table class="mock-table">
+      <thead>
+        <tr><th>Hora</th><th>Placa</th><th>Coto / Casa</th><th>Motivo</th><th>Estado</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>08:42</td><td class="plate">JGH-234-A</td><td>Pedreira 21</td><td>Familiar</td><td><span class="tag freq">Frecuente</span></td></tr>
+        <tr><td>08:39</td><td class="plate">RTZ-902-C</td><td>Alba 108</td><td>Paquetería</td><td><span class="tag ok">Normal</span></td></tr>
+        <tr><td>08:31</td><td class="plate">MXP-118-B</td><td>Agrela 44</td><td>Visita</td><td><span class="tag block">Bloqueada</span></td></tr>
+        <tr><td>08:20</td><td class="plate">HDT-455-D</td><td>Valiño 9</td><td>Jardinería</td><td><span class="tag ok">Normal</span></td></tr>
+      </tbody>
+    </table>`;
+
+  function appPlaceholder(titulo, sub){
+    return `<div class="app-panel-placeholder"><strong>${titulo}</strong>${sub}</div>`;
+  }
+
+  const historialHTML = `
+    <div class="app-search-row">
+      <input type="text" class="app-search" placeholder="Buscar por placa, casa o motivo…" value="JGH">
+    </div>
+    <table class="mock-table">
+      <thead>
+        <tr><th>Fecha</th><th>Hora</th><th>Placa</th><th>Coto / Casa</th><th>Motivo</th><th>Estado</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>10/08</td><td>08:42</td><td class="plate">JGH-234-A</td><td>Pedreira 21</td><td>Familiar</td><td><span class="tag freq">Frecuente</span></td></tr>
+        <tr><td>07/08</td><td>19:10</td><td class="plate">JGH-234-A</td><td>Pedreira 21</td><td>Familiar</td><td><span class="tag freq">Frecuente</span></td></tr>
+        <tr><td>03/08</td><td>09:05</td><td class="plate">JGH-234-A</td><td>Pedreira 21</td><td>Regreso de viaje</td><td><span class="tag freq">Frecuente</span></td></tr>
+        <tr><td>29/07</td><td>17:48</td><td class="plate">JGH-234-A</td><td>Pedreira 21</td><td>Familiar</td><td><span class="tag freq">Frecuente</span></td></tr>
+      </tbody>
+    </table>`;
+
+  const bloqueadasHTML = `
+    <table class="mock-table">
+      <thead>
+        <tr><th>Placa</th><th>Motivo de bloqueo</th><th>Bloqueada desde</th><th>Registrada por</th><th></th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="plate">MXP-118-B</td><td>Reporte de robo</td><td>03/06/2026</td><td>Admin. Karina</td><td><span class="tag block">Bloqueada</span></td></tr>
+        <tr><td class="plate">XYZ-771-K</td><td>Acceso no autorizado</td><td>22/05/2026</td><td>Guardia Beto</td><td><span class="tag block">Bloqueada</span></td></tr>
+        <tr><td class="plate">WQC-045-P</td><td>Solicitud del coto</td><td>11/04/2026</td><td>Admin. Karina</td><td><span class="tag block">Bloqueada</span></td></tr>
+      </tbody>
+    </table>`;
+
+  const morosasHTML = `
+    <table class="mock-table">
+      <thead>
+        <tr><th>Placa</th><th>Coto / Casa</th><th>Meses de adeudo</th><th>Último aviso</th><th></th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="plate">QRP-330-F</td><td>Alba 108</td><td>3 meses</td><td>05/08/2026</td><td><span class="tag block">Moroso</span></td></tr>
+        <tr><td class="plate">LMN-556-T</td><td>Valiño 22</td><td>1 mes</td><td>02/08/2026</td><td><span class="tag block">Moroso</span></td></tr>
+        <tr><td class="plate">DFG-829-H</td><td>Agrela 9</td><td>2 meses</td><td>30/07/2026</td><td><span class="tag block">Moroso</span></td></tr>
+      </tbody>
+    </table>`;
+
+  const usuariosHTML = `
+    <table class="mock-table">
+      <thead>
+        <tr><th>Usuario</th><th>Rol</th><th>Último acceso</th><th></th></tr>
+      </thead>
+      <tbody>
+        <tr><td>karina.admin</td><td>Administrador</td><td>Hoy 07:58</td><td><span class="tag ok">Activo</span></td></tr>
+        <tr><td>beto.guardia</td><td>Guardia</td><td>Hoy 06:02</td><td><span class="tag ok">Activo</span></td></tr>
+        <tr><td>ana.guardia</td><td>Guardia</td><td>Ayer 22:15</td><td><span class="tag ok">Activo</span></td></tr>
+      </tbody>
+    </table>`;
+
+  const respaldosHTML = `
+    <table class="mock-table">
+      <thead>
+        <tr><th>Fecha</th><th>Hora</th><th>Tipo</th><th>Tamaño</th><th></th></tr>
+      </thead>
+      <tbody>
+        <tr><td>10/08/2026</td><td>23:00</td><td>Automático</td><td>1.4 MB</td><td><span class="tag ok">Descargar</span></td></tr>
+        <tr><td>09/08/2026</td><td>23:00</td><td>Automático</td><td>1.3 MB</td><td><span class="tag ok">Descargar</span></td></tr>
+        <tr><td>08/08/2026</td><td>14:20</td><td>Manual</td><td>1.3 MB</td><td><span class="tag ok">Descargar</span></td></tr>
+        <tr><td>07/08/2026</td><td>23:00</td><td>Automático</td><td>1.2 MB</td><td><span class="tag ok">Descargar</span></td></tr>
+      </tbody>
+    </table>`;
+
+  const appPanels = {
+    registrar:  { title: 'Últimos accesos registrados', html: appTablaHTML },
+    historial:  { title: 'Buscar historial · resultados para "JGH"', html: historialHTML },
+    bloqueadas: { title: 'Placas bloqueadas', html: bloqueadasHTML },
+    morosas:    { title: 'Placas morosas', html: morosasHTML },
+    usuarios:   { title: 'Usuarios', html: usuariosHTML },
+    respaldos:  { title: 'Respaldos', html: respaldosHTML },
+  };
+
+  const appSidebarItems = document.querySelectorAll('#appSidebar .u');
+  appSidebarItems.forEach(item => {
+    item.addEventListener('click', () => {
+      appSidebarItems.forEach(i => i.classList.remove('active'));
+      item.classList.add('active');
+      const key = item.dataset.panel;
+      document.getElementById('appPanelTitle').textContent = appPanels[key].title;
+      document.getElementById('appPanelContent').innerHTML = appPanels[key].html;
+    });
+  });
+
   // ── PAGOS ────────────────────────────────────────────────────────────────
   // Pega aquí tus links de pago (Stripe Payment Link, suscripción de Mercado
   // Pago, etc.) cuando los tengas. Mientras un plan tenga '' vacío, su botón
   // seguirá llevando al formulario de contacto en lugar de cobrar.
   const PAYMENT_LINKS = {
-    'Free':    '',
-    'Pro':     '', // ej: 'https://buy.stripe.com/xxxxxxx'
-    'Max':     '', // ej: 'https://buy.stripe.com/yyyyyyy'
-    'Pro Max': ''  // ej: 'https://buy.stripe.com/zzzzzzz'
+    'Free':      '',
+    'CasetaPro': '' // ej: 'https://buy.stripe.com/xxxxxxx'
   };
 
   // pricing CTA: si hay link de pago lo abre, si no, precarga el plan en el formulario de contacto
@@ -859,9 +1045,15 @@
     const plan = document.getElementById('plan').value;
     const mensaje = document.getElementById('mensaje').value;
     const body = `Nombre: ${nombre}%0ACorreo: ${correo}%0APlan de interés: ${plan}%0A%0A${encodeURIComponent(mensaje)}`;
-    window.location.href = `mailto:joshuajeramel123@imail.com?subject=${encodeURIComponent('Solicitud de plan CasetaPro - ' + plan)}&body=${body}`;
+    window.location.href = `mailto:joshuajeramel123@gmail.com?subject=${encodeURIComponent('Solicitud de plan CasetaPro - ' + plan)}&body=${body}`;
   });
 </script>
+
+<!-- WHATSAPP FLOTANTE -->
+<!-- Cambia el número (formato: 52 + código de área + número, sin espacios ni guiones) si es distinto al de contacto -->
+<a class="whatsapp-float" href="https://wa.me/523351985558?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20CasetaPro" target="_blank" aria-label="Escríbenos por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm5.8 14.2c-.3.7-1.4 1.3-2.2 1.5-.6.1-1.3.2-3.9-.8-3.3-1.4-5.4-4.7-5.6-4.9-.2-.2-1.3-1.8-1.3-3.4s.8-2.4 1.1-2.8c.3-.3.6-.4.8-.4h.6c.2 0 .5-.1.7.6.3.7.9 2.4 1 2.6.1.2.1.4 0 .6-.1.2-.2.4-.4.6-.2.2-.4.5-.6.6-.2.2-.4.4-.2.7.2.4.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.8.4.1.6.1.8-.1.2-.3.9-1 1.1-1.4.2-.3.5-.3.8-.2.3.1 2 1 2.4 1.1.4.2.6.3.7.4.1.2.1.9-.2 1.6z"/></svg>
+</a>
 
 </body>
 </html>
