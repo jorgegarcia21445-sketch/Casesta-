@@ -196,27 +196,6 @@
   .feature h3{font-size:15px;margin-bottom:6px;}
   .feature p{font-size:13.5px;color:var(--text-dim);}
 
-  /* VALUE STRIP (differentiators) */
-  .value-strip{
-    background:linear-gradient(135deg, rgba(139,92,246,.14), rgba(34,211,238,.06));
-    border:1px solid var(--card-border);
-    border-radius:var(--radius);
-    padding:36px 32px;
-    margin-top:44px;
-  }
-  .value-strip-head{display:flex;align-items:baseline;gap:14px;margin-bottom:22px;flex-wrap:wrap;}
-  .value-strip-head h3{font-size:19px;}
-  .value-strip-head span{font-size:13px;color:var(--text-dim);}
-  .value-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
-  .value-item{display:flex;gap:12px;align-items:flex-start;}
-  .value-item .vcheck{
-    width:26px;height:26px;border-radius:50%;flex-shrink:0;
-    background:rgba(74,222,128,.14);border:1px solid rgba(74,222,128,.35);
-    display:flex;align-items:center;justify-content:center;color:#4ade80;font-size:13px;font-weight:700;
-  }
-  .value-item p{font-size:13.5px;color:var(--text-dim);line-height:1.5;}
-  .value-item p b{color:var(--text);font-weight:600;}
-
   /* MOCKUP / SKETCH */
   .app-mock{
     background:linear-gradient(180deg,#161129,#0e0b20);
@@ -263,7 +242,6 @@
   .plan .price{font-family:var(--font-mono);font-size:36px;font-weight:700;margin-bottom:2px;}
   .plan .price span{font-size:14px;color:var(--text-dimmer);font-weight:400;}
   .plan .price small{font-size:14px;color:var(--text-dimmer);font-weight:400;}
-  .plan .price-sub{font-size:12px;color:#4ade80;font-weight:500;margin-bottom:14px;min-height:15px;}
   .plan .desc{font-size:13px;color:var(--text-dim);margin-bottom:20px;min-height:34px;}
   .plan ul{margin-bottom:24px;flex:1;}
   .plan li{
@@ -345,7 +323,6 @@
     .hero-grid{grid-template-columns:1fr;}
     .steps{grid-template-columns:repeat(2,1fr);}
     .features{grid-template-columns:repeat(2,1fr);}
-    .value-grid{grid-template-columns:repeat(2,1fr);}
     .pricing{grid-template-columns:repeat(2,1fr);}
     .testimonials{grid-template-columns:1fr;}
     .contact-panel{grid-template-columns:1fr;padding:32px;}
@@ -356,7 +333,6 @@
     .hero h1{font-size:36px;}
     .steps{grid-template-columns:1fr;}
     .features{grid-template-columns:1fr;}
-    .value-grid{grid-template-columns:1fr;}
     .pricing{grid-template-columns:1fr;}
     .app-mock-body{grid-template-columns:1fr;}
     .app-sidebar{display:none;}
@@ -523,31 +499,6 @@
         <p>Cuentas separadas para administrador y guardias, cada una con su propia contraseña.</p>
       </div>
     </div>
-
-    <div class="value-strip">
-      <div class="value-strip-head">
-        <h3>Por qué CasetaPro y no otra opción</h3>
-        <span>Lo que hace diferente a este sistema, en cuatro puntos</span>
-      </div>
-      <div class="value-grid">
-        <div class="value-item">
-          <span class="vcheck">✓</span>
-          <p><b>Cero inversión extra.</b> No necesitas comprar servidores, licencias adicionales ni contratar infraestructura nueva.</p>
-        </div>
-        <div class="value-item">
-          <span class="vcheck">✓</span>
-          <p><b>Cero instalaciones extra.</b> Se ejecuta en la computadora que ya tiene la caseta, sin instalar nada adicional.</p>
-        </div>
-        <div class="value-item">
-          <span class="vcheck">✓</span>
-          <p><b>Funciona sin internet.</b> El registro, el OCR y el Excel operan localmente, aunque se caiga la conexión.</p>
-        </div>
-        <div class="value-item">
-          <span class="vcheck">✓</span>
-          <p><b>Respaldos disponibles siempre.</b> Consulta y revisa tus respaldos a la hora que los necesites, sin esperar a nadie.</p>
-        </div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -606,10 +557,9 @@
     </div>
     <div class="pricing">
       <div class="plan">
-        <h3>Prueba gratis</h3>
-        <div class="price">$0 <small>MXN / 30 días</small></div>
-        <div class="price-sub">Sin tarjeta requerida</div>
-        <p class="desc">Para probar el sistema completo en una sola caseta durante tu primer mes.</p>
+        <h3>Free</h3>
+        <div class="price">$0 <small>MXN / mes</small></div>
+        <p class="desc">Para probar el sistema en una sola caseta.</p>
         <ul>
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>1 usuario (guardia)</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Registro manual de accesos</li>
@@ -617,16 +567,15 @@
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>1 webcam local</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Historial de últimos 7 días</li>
         </ul>
-        <a href="#contacto" class="btn btn-ghost btn-block" data-plan="Free">Iniciar prueba gratis</a>
+        <a href="#contacto" class="btn btn-ghost btn-block" data-plan="Free">Comenzar gratis</a>
       </div>
 
       <div class="plan">
         <h3>Pro</h3>
         <div class="price">$15 <span>MXN / mes</span></div>
-        <div class="price-sub">&nbsp;</div>
         <p class="desc">Para una caseta con cámara y OCR automático.</p>
         <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Todo lo del plan gratis</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Todo lo del plan Free</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Lectura de placas (OCR) automática</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Hasta 3 cámaras (Dahua o webcam)</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Placas bloqueadas y morosas</li>
@@ -639,7 +588,6 @@
         <span class="plan-badge">Más elegido</span>
         <h3>Max</h3>
         <div class="price">$30 <span>MXN / mes</span></div>
-        <div class="price-sub">&nbsp;</div>
         <p class="desc">Para fraccionamientos con varias casetas y roles.</p>
         <ul>
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Todo lo del plan Pro</li>
@@ -654,12 +602,10 @@
       <div class="plan">
         <h3>Pro Max</h3>
         <div class="price">$50 <span>MXN / mes</span></div>
-        <div class="price-sub">&nbsp;</div>
         <p class="desc">Todas las funciones, para el fraccionamiento completo.</p>
         <ul>
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Todo lo del plan Max</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Cámaras ilimitadas</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Multi-caseta y multi-fraccionamiento</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Reportes y exportación avanzada</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Soporte prioritario dedicado</li>
         </ul>
@@ -764,7 +710,7 @@
         <h2>Pon tu caseta al día esta semana</h2>
         <p>Cuéntanos cuántos cotos y casetas tiene tu fraccionamiento y te ayudamos a elegir el plan correcto, con 30 días de prueba incluidos.</p>
         <div class="contact-info">
-          <div>✉ joshuajeramel123@gmail.com</div>
+          <div>✉ joshuajeramel123@imail.com</div>
           <div>☎ 33-5198-5558</div>
           <div>GRUPO CoronaParra — CasetaPro v1.3</div>
         </div>
@@ -913,7 +859,7 @@
     const plan = document.getElementById('plan').value;
     const mensaje = document.getElementById('mensaje').value;
     const body = `Nombre: ${nombre}%0ACorreo: ${correo}%0APlan de interés: ${plan}%0A%0A${encodeURIComponent(mensaje)}`;
-    window.location.href = `mailto:joshuajeramel123@gmail.com?subject=${encodeURIComponent('Solicitud de plan CasetaPro - ' + plan)}&body=${body}`;
+    window.location.href = `mailto:joshuajeramel123@imail.com?subject=${encodeURIComponent('Solicitud de plan CasetaPro - ' + plan)}&body=${body}`;
   });
 </script>
 
