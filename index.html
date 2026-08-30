@@ -397,7 +397,6 @@
     .features{grid-template-columns:1fr;}
     .value-grid{grid-template-columns:1fr;}
     .pricing{grid-template-columns:1fr;}
-    .pricing.pricing-2col{grid-template-columns:1fr;}
     .app-mock-body{grid-template-columns:1fr;}
     .app-sidebar{display:none;}
     section{padding:64px 0;}
@@ -643,10 +642,10 @@
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">Precios</span>
-      <h2>Simple: pruébalo gratis, luego un solo plan</h2>
-      <p>Sin niveles confusos. Un plan con todo incluido.</p>
+      <h2>Un plan para cada tamaño de caseta</h2>
+      <p>Sin contratos forzosos. Cambia de plan cuando lo necesites.</p>
     </div>
-    <div class="pricing pricing-2col">
+    <div class="pricing">
       <div class="plan">
         <h3>Prueba gratis</h3>
         <div class="price">$0 <small>MXN / 30 días</small></div>
@@ -662,27 +661,50 @@
         <a href="#contacto" class="btn btn-ghost btn-block" data-plan="Free">Iniciar prueba gratis</a>
       </div>
 
+      <div class="plan">
+        <h3>Pro</h3>
+        <div class="price">$25 <span>MXN / mes</span></div>
+        <div class="price-sub">&nbsp;</div>
+        <p class="desc">Para una caseta con cámara y OCR automático.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Todo lo del plan gratis</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Lectura de placas (OCR) automática</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Hasta 3 cámaras (Dahua o webcam)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Placas bloqueadas y morosas</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Respaldo automático diario</li>
+        </ul>
+        <a href="#contacto" class="btn btn-ghost btn-block" data-plan="Pro">Elegir Pro</a>
+      </div>
+
       <div class="plan featured">
-        <span class="plan-badge">Todo incluido</span>
+        <span class="plan-badge">Más elegido</span>
+        <h3>Max</h3>
+        <div class="price">$35 <span>MXN / mes</span></div>
+        <div class="price-sub">&nbsp;</div>
+        <p class="desc">Para fraccionamientos con varias casetas y roles.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Todo lo del plan Pro</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Hasta 8 cámaras Dahua / NVR</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Lectura automática LPR en segundo plano</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Usuarios y roles (admin / guardia)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Alertas de morosos en tiempo real</li>
+        </ul>
+        <a href="#contacto" class="btn btn-primary btn-block" data-plan="Max">Elegir Max</a>
+      </div>
+
+      <div class="plan">
+        <span class="plan-badge" style="background:linear-gradient(135deg,#4ade80,#22d3ee);">Todo incluido</span>
         <h3>CasetaPro</h3>
         <div class="price">$50 <span>MXN / mes</span></div>
         <div class="price-sub">&nbsp;</div>
-        <p class="desc">Un solo plan, con todas las funciones, para cualquier fraccionamiento.</p>
+        <p class="desc">Todas las funciones, para el fraccionamiento completo.</p>
         <ul>
-
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Todo lo del plan Max</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Cámaras ilimitadas</li>
-
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Lectura de placas (OCR) automática</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Cámaras Dahua / NVR ilimitadas + webcam</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Placas bloqueadas y morosas, con alertas en tiempo real</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Usuarios y roles (admin / guardia)</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Respaldo automático diario</li>
-
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Reportes y exportación avanzada</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Soporte prioritario dedicado</li>
         </ul>
-        <a href="#contacto" class="btn btn-primary btn-block" data-plan="CasetaPro">Elegir CasetaPro — $50/mes</a>
+        <a href="#contacto" class="btn btn-ghost btn-block" data-plan="CasetaPro">Elegir CasetaPro</a>
       </div>
     </div>
   </div>
@@ -764,7 +786,7 @@
       </details>
       <details>
         <summary>¿Puedo cambiar de plan cuando quiera?</summary>
-        <p>Sí. Puedes pasar de la prueba gratis al plan de pago en el momento en que lo necesites, sin perder tu historial ni tu configuración de cotos y casas.</p>
+        <p>Sí. Puedes subir o bajar de plan en el momento en que lo necesites, sin perder tu historial ni tu configuración de cotos y casas.</p>
       </details>
       <details>
         <summary>¿Cómo se paga?</summary>
@@ -784,19 +806,19 @@
         <p>Cuéntanos cuántos cotos y casetas tiene tu fraccionamiento y te ayudamos a elegir el plan correcto, con 30 días de prueba incluidos.</p>
         <div class="contact-info">
           <div>✉ joshuajeramel123@gmail.com</div>
-          <div>☎ 33-5198-5558</div>
+          <div>☎ 33-2217-8530</div>
           <div>GRUPO CoronaParra — CasetaPro v1.3</div>
         </div>
         <div class="wa-chips">
-          <a class="wa-chip" target="_blank" href="https://wa.me/523351985558?text=Hola%2C%20quiero%20la%20prueba%20gratis%20de%2030%20d%C3%ADas%20de%20CasetaPro">
+          <a class="wa-chip" target="_blank" href="https://wa.me/523322178530?text=Hola%2C%20quiero%20la%20prueba%20gratis%20de%2030%20d%C3%ADas%20de%20CasetaPro">
             <svg viewBox="0 0 24 24" fill="#25D366"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm5.8 14.2c-.3.7-1.4 1.3-2.2 1.5-.6.1-1.3.2-3.9-.8-3.3-1.4-5.4-4.7-5.6-4.9-.2-.2-1.3-1.8-1.3-3.4s.8-2.4 1.1-2.8c.3-.3.6-.4.8-.4h.6c.2 0 .5-.1.7.6.3.7.9 2.4 1 2.6.1.2.1.4 0 .6-.1.2-.2.4-.4.6-.2.2-.4.5-.6.6-.2.2-.4.4-.2.7.2.4.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.8.4.1.6.1.8-.1.2-.3.9-1 1.1-1.4.2-.3.5-.3.8-.2.3.1 2 1 2.4 1.1.4.2.6.3.7.4.1.2.1.9-.2 1.6z"/></svg>
             Prueba gratis de 30 días
           </a>
-          <a class="wa-chip" target="_blank" href="https://wa.me/523351985558?text=Hola%2C%20tengo%20dudas%20sobre%20los%20planes%20y%20precios%20de%20CasetaPro">
+          <a class="wa-chip" target="_blank" href="https://wa.me/523322178530?text=Hola%2C%20tengo%20dudas%20sobre%20los%20planes%20y%20precios%20de%20CasetaPro">
             <svg viewBox="0 0 24 24" fill="#25D366"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm5.8 14.2c-.3.7-1.4 1.3-2.2 1.5-.6.1-1.3.2-3.9-.8-3.3-1.4-5.4-4.7-5.6-4.9-.2-.2-1.3-1.8-1.3-3.4s.8-2.4 1.1-2.8c.3-.3.6-.4.8-.4h.6c.2 0 .5-.1.7.6.3.7.9 2.4 1 2.6.1.2.1.4 0 .6-.1.2-.2.4-.4.6-.2.2-.4.5-.6.6-.2.2-.4.4-.2.7.2.4.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.8.4.1.6.1.8-.1.2-.3.9-1 1.1-1.4.2-.3.5-.3.8-.2.3.1 2 1 2.4 1.1.4.2.6.3.7.4.1.2.1.9-.2 1.6z"/></svg>
             Dudas sobre precios
           </a>
-          <a class="wa-chip" target="_blank" href="https://wa.me/523351985558?text=Hola%2C%20necesito%20soporte%20t%C3%A9cnico%20con%20CasetaPro">
+          <a class="wa-chip" target="_blank" href="https://wa.me/523322178530?text=Hola%2C%20necesito%20soporte%20t%C3%A9cnico%20con%20CasetaPro">
             <svg viewBox="0 0 24 24" fill="#25D366"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm5.8 14.2c-.3.7-1.4 1.3-2.2 1.5-.6.1-1.3.2-3.9-.8-3.3-1.4-5.4-4.7-5.6-4.9-.2-.2-1.3-1.8-1.3-3.4s.8-2.4 1.1-2.8c.3-.3.6-.4.8-.4h.6c.2 0 .5-.1.7.6.3.7.9 2.4 1 2.6.1.2.1.4 0 .6-.1.2-.2.4-.4.6-.2.2-.4.5-.6.6-.2.2-.4.4-.2.7.2.4.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.8.4.1.6.1.8-.1.2-.3.9-1 1.1-1.4.2-.3.5-.3.8-.2.3.1 2 1 2.4 1.1.4.2.6.3.7.4.1.2.1.9-.2 1.6z"/></svg>
             Soporte técnico
           </a>
@@ -810,7 +832,9 @@
         <label for="plan">Plan de interés</label>
         <select id="plan">
           <option>Free — prueba gratis de 30 días</option>
-          <option selected>CasetaPro — $50 MXN/mes</option>
+          <option>Pro — $25 MXN/mes</option>
+          <option selected>Max — $35 MXN/mes</option>
+          <option>CasetaPro — $50 MXN/mes</option>
         </select>
         <label for="mensaje">Mensaje</label>
         <textarea id="mensaje" placeholder="Cuéntanos sobre tu fraccionamiento (cotos, casetas, cámaras...)"></textarea>
@@ -978,7 +1002,9 @@
   // seguirá llevando al formulario de contacto en lugar de cobrar.
   const PAYMENT_LINKS = {
     'Free':      '',
-    'CasetaPro': '' // ej: 'https://buy.stripe.com/xxxxxxx'
+    'Pro':       '', // ej: 'https://buy.stripe.com/xxxxxxx'
+    'Max':       '', // ej: 'https://buy.stripe.com/yyyyyyy'
+    'CasetaPro': ''  // ej: 'https://buy.stripe.com/zzzzzzz'
   };
 
   // pricing CTA: si hay link de pago lo abre, si no, precarga el plan en el formulario de contacto
@@ -1051,7 +1077,7 @@
 
 <!-- WHATSAPP FLOTANTE -->
 <!-- Cambia el número (formato: 52 + código de área + número, sin espacios ni guiones) si es distinto al de contacto -->
-<a class="whatsapp-float" href="https://wa.me/523351985558?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20CasetaPro" target="_blank" aria-label="Escríbenos por WhatsApp">
+<a class="whatsapp-float" href="https://wa.me/523322178530?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20CasetaPro" target="_blank" aria-label="Escríbenos por WhatsApp">
   <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm5.8 14.2c-.3.7-1.4 1.3-2.2 1.5-.6.1-1.3.2-3.9-.8-3.3-1.4-5.4-4.7-5.6-4.9-.2-.2-1.3-1.8-1.3-3.4s.8-2.4 1.1-2.8c.3-.3.6-.4.8-.4h.6c.2 0 .5-.1.7.6.3.7.9 2.4 1 2.6.1.2.1.4 0 .6-.1.2-.2.4-.4.6-.2.2-.4.5-.6.6-.2.2-.4.4-.2.7.2.4.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.8.4.1.6.1.8-.1.2-.3.9-1 1.1-1.4.2-.3.5-.3.8-.2.3.1 2 1 2.4 1.1.4.2.6.3.7.4.1.2.1.9-.2 1.6z"/></svg>
 </a>
 
